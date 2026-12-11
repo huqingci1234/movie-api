@@ -1,44 +1,51 @@
-# Movie API
+# 尤湖沿影视 · Movie API
 
-面向 TVBox、影视仓及兼容客户端的公开配置整理工具与 API。项目会从公开 GitHub 配置仓库拉取 JSON，合并去重后生成 dist/tvbox.json。
+面向 TVBox、影视仓兼容客户端及 Web 端的多源影视服务项目。当前保留原有 TVBox 配置合并流程，并开始升级为“后端 API + 响应式 Web 客户端 + 来源适配器”的结构。
 
-> 公开可访问不等于获得内容版权或接口使用授权。导入结果来自第三方维护，使用前请核验来源许可、所在地法律及目标客户端兼容性。本项目不托管视频、不破解付费服务、不绕过 DRM。
+> 公开可访问不等于获得内容版权或接口使用授权。本项目不托管影视文件、不破解付费服务、不绕过访问控制或 DRM。请仅导入你有权使用的配置和内容。
 
-## 当前公开上游
+## 当前功能
 
-- TVboxorg/TVBox：https://github.com/TVboxorg/TVBox
-- 上游 JSON：https://raw.githubusercontent.com/TVboxorg/TVBox/main/dist/official.json
+- TVBox JSON 上游配置导入、合并和站点去重。
+- 保留 spider、parses、lives、headers 等配置字段。
+- 4K / 1080P / 720P / SD 显示标签识别。
+- FastAPI 健康检查、公告和 TVBox 配置输出。
+- 新增只读来源目录 API：`GET /api/v1/sources`。
+- 新增响应式 Web 客户端：访问服务根路径 `/`。
+- 影片目录、搜索、详情和播放路由仍是接口框架；没有真实数据源适配前不会伪造结果。
 
-该上游是多源合并配置。本项目保留 spider、parses、lives 等依赖字段。上游源会变动、失效或调整协议；导入成功只代表 JSON 可读取，不代表每个站点都能播放，也不代表每项内容已获授权。
-
-## 快速导入
+## 快速启动
 
 需要 Python 3.10+：
 
 ```bash
 pip install -r requirements.txt
 python tools/import_sources.py
-```
-
-生成 dist/tvbox.json，可供支持 TVBox 标准配置的客户端导入。config/sources.json 是上游仓库清单，可添加你有权使用的 raw GitHub JSON 地址。
-
-导入器仅接受 HTTPS 的 raw.githubusercontent.com 地址，限制响应体大小和超时；会按站点 key 去重，保留 spider、parses、lives、headers 等顶层字段。若本轮没有成功导入任何站点，不会覆盖现有输出。
-
-## API
-
-启动：
-
-```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-- GET /health：健康检查
-- GET /tvbox/config.json：生成的客户端配置
-- GET /api/v1/announcement：交流群公告（QQ：956979768）
-- GET /api/v1/catalog、/api/v1/search、/api/v1/detail/{vod_id}、/api/v1/play/{vod_id}：媒体 API 框架，尚未接入自有授权媒体库
+浏览器打开 `http://127.0.0.1:8000/`。配置源清单位于 `config/sources.json`，只能添加你有权使用的上游地址。
+
+## API
+
+- `GET /`：Web 客户端
+- `GET /health`：健康检查
+- `GET /tvbox/config.json`：生成的 TVBox 配置
+- `GET /api/v1/announcement`：交流群公告（QQ：956979768）
+- `GET /api/v1/sources`：配置源目录及数量统计
+- `GET /api/v1/catalog`：影片目录 API（待接入授权数据源）
+- `GET /api/v1/search?q=关键词`：搜索 API（待接入源执行引擎）
+- `GET /api/v1/detail/{vod_id}`：影片详情 API（待接入）
+- `GET /api/v1/play/{vod_id}`：播放会话 API（待接入）
+
+## 全栈升级计划
+
+详见 [docs/UPGRADE_PLAN.md](docs/UPGRADE_PLAN.md)。升级分阶段进行：配置解析、源适配器、隔离运行时、搜索详情选集、播放会话和跨设备 Web 客户端。
+
+Marco Movie 作为功能和模块边界参考。当前实现不直接复制其 GPL-3.0-only 源码；若将来决定直接移植，必须先完成许可证兼容审查并履行对应开源义务。
 
 ## 4K 与交流群
 
-app/quality.py 可识别 2160P、3840×2160、UHD 等标签并将 4K 排前。源名称含 4K 不代表实际播放流一定达到 4K。
+`app/quality.py` 可识别 2160P、3840×2160、UHD 等标签并将 4K 排前。上游标签不是实际像素分辨率的验证证明。
 
-交流群：956979768。API 公告接口已提供该信息。不同 TVBox / 影视仓 客户端对自定义公告字段支持不同，因此不能保证每个 APP 首页都会显示，需按具体客户端适配。
+交流群：956979768 

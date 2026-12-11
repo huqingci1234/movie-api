@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>尤湖沿影视 · 多源影视中心</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2d;--panel2:#16233a;--line:#263650;--text:#eef4ff;--muted:#93a4bd;--cyan:#65d7e8;--violet:#9c8cff;--good:#65d6a2;--warn:#f0c477}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#27345d 0,transparent 36%),radial-gradient(ellipse at 0 30%,#123b4b55 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.shell{max-width:1200px;margin:auto;padding:22px clamp(14px,3vw,34px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(140deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07111f;font-weight:900;font-size:22px;box-shadow:0 8px 32px #65d7e833}.brand strong{display:block;font-size:18px;letter-spacing:.4px}.brand small{color:var(--muted)}.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{padding:clamp(24px,5vw,54px);border:1px solid #344765;border-radius:28px;background:linear-gradient(115deg,#172a43ee,#151a33e8 60%,#28234aee);box-shadow:0 24px 80px #0005;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #75d9e533;border-radius:50%;right:-100px;top:-155px;box-shadow:0 0 0 24px #75d9e50a,0 0 0 52px #75d9e508;pointer-events:none}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:12px 0}.hero p{max-width:650px;color:#b7c5d9;margin:0 0 24px}.search{display:flex;gap:10px;max-width:720px;position:relative;z-index:1}.search input{flex:1;min-width:0;background:#081321aa;border:1px solid #405775;border-radius:14px;padding:14px 16px;color:var(--text);outline:none}.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #65d7e822}.btn{border:0;border-radius:13px;padding:12px 20px;background:linear-gradient(120deg,var(--cyan),#9b9bff);color:#07111e;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}.section-head h2{font-size:19px;margin:0}.section-head span,.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel{background:linear-gradient(145deg,#121e32,#0f1728);border:1px solid var(--line);border-radius:19px;padding:18px}.stat label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;margin-top:4px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel h3{margin:0 0 12px;font-size:16px}.source-list{display:grid;gap:8px;max-height:340px;overflow:auto}.source{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff0b}.source b{font-size:13px;font-weight:600}.tag{font-size:11px;color:var(--cyan);border:1px solid #65d7e844;border-radius:999px;padding:3px 8px;white-space:nowrap}.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#f0c47712;color:#c7d1df;border-radius:0 10px 10px 0;font-size:13px}.result{margin-top:14px;display:none}.empty{padding:26px;text-align:center;border:1px dashed #3b4d68;border-radius:15px;color:var(--muted)}footer{margin-top:28px;text-align:center;color:#74849d;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:23px}.hero{border-radius:21px}.search{flex-direction:column}.btn{width:100%}header{padding-bottom:16px}}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="brand"><div class="logo">尤</div><div><strong>尤湖沿影视</strong><small>多源影视服务 · Web 客户端预览</small></div></div><div class="status" id="health">正在连接服务…</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YHUYUN MOVIE PLATFORM</div><h1>发现好内容，从这里开始</h1><p>统一管理多源配置，逐步接入影片检索、详情、选集与播放。当前页面是升级中的客户端基础版。</p><form class="search" id="searchForm"><input id="keyword" maxlength="100" placeholder="输入影片名称，试试搜索…" autocomplete="off"><button class="btn" id="searchBtn">搜索影片</button></form></section>
+<div class="section-head"><h2>服务概览</h2><span id="updated">实时读取后端状态</span></div>
+<section class="stats"><div class="stat"><label>已载入配置源</label><strong id="totalSources">—</strong></div><div class="stat"><label>启用配置源</label><strong id="enabledSources">—</strong></div><div class="stat"><label>服务状态</label><strong id="apiStatus">—</strong></div></section>
+<section class="layout" style="margin-top:14px"><div class="panel"><h3>配置源目录 <span class="muted" id="sourceCount"></span></h3><div class="source-list" id="sourceList"><div class="empty">正在读取配置…</div></div></div><div class="panel"><h3>模块接入进度</h3><div class="source-list">
+<div class="source"><b>TVBox / CMS 配置读取</b><span class="tag">已接入</span></div>
+<div class="source"><b>配置源目录与状态统计</b><span class="tag">已接入</span></div>
+<div class="source"><b>JavaScript 源运行环境</b><span class="tag">规划中</span></div>
+<div class="source"><b>Python Spider 运行环境</b><span class="tag">规划中</span></div>
+<div class="source"><b>统一搜索 / 详情 / 选集</b><span class="tag">待接入</span></div>
+<div class="source"><b>播放会话 / Range 代理</b><span class="tag">待接入</span></div>
+</div><div class="notice" style="margin-top:14px">配置源数量不等于可播放源数量。脚本运行、真实检索和播放能力必须逐项测试后才会标记为可用。</div></div></section>
+<section class="panel result" id="resultPanel"><h3>搜索结果</h3><div class="empty" id="resultText"></div></section>
+</main><footer>尤湖沿影视 · 仅提供工具与接口管理能力。请仅导入你有权使用的内容和配置。</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+async function getJSON(path){const r=await fetch(path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function refresh(){
+ try{
+  const [health,sources]=await Promise.all([getJSON("/health"),getJSON("/api/v1/sources")]);
+  $("health").textContent="服务在线";$("health").style.color="var(--good)";
+  $("apiStatus").textContent=health.status==="ok"?"在线":"异常";
+  $("totalSources").textContent=sources.total??0;$("enabledSources").textContent=sources.enabled??0;
+  $("sourceCount").textContent="· "+(sources.total??0)+" 个";
+  $("sourceList").innerHTML="";
+  (sources.sources||[]).slice(0,100).forEach(s=>{const row=document.createElement("div");row.className="source";const name=document.createElement("b");name.textContent=s.name;const tag=document.createElement("span");tag.className="tag";tag.textContent=s.type;row.append(name,tag);$("sourceList").append(row)});
+  if(!sources.total)$("sourceList").innerHTML='<div class="empty">尚未生成配置，请先运行上游导入任务。</div>';
+  $("updated").textContent="刚刚更新";
+ }catch(e){$("health").textContent="服务未连接";$("health").style.color="var(--warn)";$("apiStatus").textContent="离线";$("sourceList").innerHTML='<div class="empty">暂时无法读取后端，请检查服务是否启动。</div>'}
+}
+$("searchForm").addEventListener("submit",async e=>{e.preventDefault();const q=$("keyword").value.trim();if(!q)return;$("resultPanel").style.display="block";$("resultText").textContent="正在查询…";$("searchBtn").disabled=true;try{const data=await getJSON("/api/v1/search?q="+encodeURIComponent(q));$("resultText").textContent=data.message||"当前已接入配置目录，但影视站点执行引擎尚未启用，因此暂时没有真实影片搜索结果。后续接入授权数据源适配器后开放搜索。"}catch(err){$("resultText").textContent="搜索服务暂不可用："+err.message}finally{$("searchBtn").disabled=false}});
+refresh();
+</script></body></html>
